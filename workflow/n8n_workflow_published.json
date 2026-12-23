@@ -1,0 +1,304 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1HJ4pxZCmLLuExn5QowZ6Va9ppNRtyKiIFDH26nZeNOI",
+          "mode": "list",
+          "cachedResultName": "쉼표역_가상문의_테스트",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HJ4pxZCmLLuExn5QowZ6Va9ppNRtyKiIFDH26nZeNOI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "전체문의",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HJ4pxZCmLLuExn5QowZ6Va9ppNRtyKiIFDH26nZeNOI/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        -32
+      ],
+      "id": "c97d38dc-c7c7-4deb-bf84-caeaf0980cd2",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "IaIbXBCfEPK5meCb",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "ac6078d5-ae5e-47d6-a1b7-09c7581a58b0",
+              "leftValue": "={{ $json['문의유형_참고'] }}",
+              "rightValue": "불만개선",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -112,
+        -16
+      ],
+      "id": "318da711-0fc3-402a-b702-a19de4c773ee",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1HJ4pxZCmLLuExn5QowZ6Va9ppNRtyKiIFDH26nZeNOI",
+          "mode": "list",
+          "cachedResultName": "쉼표역_가상문의_테스트",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HJ4pxZCmLLuExn5QowZ6Va9ppNRtyKiIFDH26nZeNOI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2,
+          "mode": "list",
+          "cachedResultName": "긴급알림_불만개선",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HJ4pxZCmLLuExn5QowZ6Va9ppNRtyKiIFDH26nZeNOI/edit#gid=2"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "제출시각": "={{ $json['제출시각'] }}",
+            "출발역": "={{ $json['출발역'] }}",
+            "만족도점수": "={{ $json['만족도점수'] }}",
+            "알림여부": "긴급확인필요",
+            "AI_요약": "={{ $json['문의내용'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "제출시각",
+              "displayName": "제출시각",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "출발역",
+              "displayName": "출발역",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "만족도점수",
+              "displayName": "만족도점수",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "AI_요약",
+              "displayName": "AI_요약",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "알림여부",
+              "displayName": "알림여부",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        -64
+      ],
+      "id": "fbb218d6-0e8b-406f-91ae-00d16ce2ffe1",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "BIU58ltzmD7Ubfnf",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1HJ4pxZCmLLuExn5QowZ6Va9ppNRtyKiIFDH26nZeNOI",
+          "mode": "list",
+          "cachedResultName": "쉼표역_가상문의_테스트",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HJ4pxZCmLLuExn5QowZ6Va9ppNRtyKiIFDH26nZeNOI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1,
+          "mode": "list",
+          "cachedResultName": "일반문의_추천요청",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HJ4pxZCmLLuExn5QowZ6Va9ppNRtyKiIFDH26nZeNOI/edit#gid=1"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "제출시각": "={{ $json['제출시각'] }}",
+            "출발역": "={{ $json['출발역'] }}",
+            "AI_요약": "={{ $json['문의내용'] }}",
+            "비고": "일반접수입력"
+          },
+          "matchingColumns": [
+            "제출시각"
+          ],
+          "schema": [
+            {
+              "id": "제출시각",
+              "displayName": "제출시각",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "출발역",
+              "displayName": "출발역",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "AI_요약",
+              "displayName": "AI_요약",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "비고",
+              "displayName": "비고",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        112,
+        80
+      ],
+      "id": "c5476c5e-bc08-4f68-8b18-9be01289de5a",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "BIU58ltzmD7Ubfnf",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "900fb5c6-f878-4878-b4b9-7b37f4298e0b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "219a908e3a64144c0318b1de6e0c68d8bb2804b69cbcefd663440f36dd5c5f76"
+  },
+  "nodeGroups": [],
+  "id": "1pqFsVzKaaRwHE7q",
+  "tags": []
+}
