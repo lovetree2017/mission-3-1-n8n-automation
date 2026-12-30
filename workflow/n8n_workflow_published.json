@@ -205,7 +205,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "출발역",
@@ -254,6 +255,53 @@
           "name": "Google Sheets account"
         }
       }
+    },
+    {
+      "parameters": {
+        "content": "## ① 새 문의 감지\n1분마다 `전체문의` 탭 확인\n새 행이 추가·수정되면 실행",
+        "height": 352,
+        "width": 208
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -352,
+        -208
+      ],
+      "typeVersion": 1,
+      "id": "a504afcf-2bc1-42fd-82d7-409296297af7",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## ② 문의 분류\n`불만개선` 여부 판단\n• 참 → 긴급알림 탭\n• 거짓 → 일반문의 탭",
+        "height": 352,
+        "width": 160,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -128,
+        -208
+      ],
+      "typeVersion": 1,
+      "id": "0c3d4ff7-d3fc-415a-8506-1d45c76395fd",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## ③ 시트에 저장\n• 참 → `긴급알림_불만개선` 탭에 추가\n• 거짓 → `일반문의_추천요청` 탭 추가·수정\n알림여부: `긴급확인필요` · 기준 열: `제출시각`",
+        "height": 464,
+        "width": 304,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        48,
+        -208
+      ],
+      "typeVersion": 1,
+      "id": "c4a6b919-3544-432f-9f14-cf16dacf6c3a",
+      "name": "Sticky Note2"
     }
   ],
   "pinData": {},
@@ -293,7 +341,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "900fb5c6-f878-4878-b4b9-7b37f4298e0b",
+  "versionId": "378d4fda-09d3-4916-b2d7-4bee694aebbe",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "219a908e3a64144c0318b1de6e0c68d8bb2804b69cbcefd663440f36dd5c5f76"
